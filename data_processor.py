@@ -77,3 +77,22 @@ class LogProcessor(DataProcessor):
             if not isinstance(key, str) or not isinstance(value, str):
                 return False
         return True
+
+    def validate(self, data: Any) -> bool:
+        if self._is_log(data):
+            return True
+        if isinstance(data, list):
+            for item in data:
+                if not self._is_log(item):
+                    return False
+            return True
+        return False
+
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
+        if not self.validate(data):
+            raise ValueError("Improper log data")
+        if isinstance(data, list):
+            for item in data:
+                self._store(item["log_level"] + ": " + item["log_message"])
+        else:
+            self._store(data["log_level"] + ": " + data["log_message"])
