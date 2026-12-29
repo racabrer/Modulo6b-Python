@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from .creature import Creature
 from .flame import Flameling, Pyrodon
+from .transform import Shiftling, Morphagon
 
 
 class CreatureFactory(ABC):
@@ -19,3 +20,11 @@ class FlameFactory(CreatureFactory):
 
     def create_evolved(self) -> Creature:
         return Pyrodon()
+
+
+class TransformCreatureFactory(CreatureFactory):
+    def create_base(self) -> Creature:
+        return Shiftling()
+
+    def create_evolved(self) -> Creature:
+        return Morphagon()
